@@ -63,7 +63,6 @@ public class ManageRoomsActivity extends AppCompatActivity {
                 roomList.clear();
 
                 if (!snapshot.exists()) {
-                    // ✅ AUTO-POPULATE DATABASE WITH YOUR EXACT RULES IF EMPTY
                     generateYourExactDefaultRooms();
                     return;
                 }
@@ -97,9 +96,7 @@ public class ManageRoomsActivity extends AppCompatActivity {
         });
     }
 
-    // ✅ AUTOMATIC DATA SEEDING MATCHING YOUR EXACT BREAKDOWN
     private void generateYourExactDefaultRooms() {
-        // --- 1. SD DORM 2 ---
         for(int i=1; i<=4; i++) {
             insertRoomData("SD Dorm 2", "Room " + i, "2nd Floor", "Bedspace", 4, "₱3,300/mo", "Standard (1mo Dep / 1mo Adv)");
         }
@@ -107,21 +104,18 @@ public class ManageRoomsActivity extends AppCompatActivity {
             insertRoomData("SD Dorm 2", "Room " + i + " (Solo)", "3rd Floor", "Transient", 1, "₱550/day", "Electric Fan");
         }
 
-        // --- 2. THE DORMITORY - PALAR ---
         for(int i=1; i<=2; i++) insertRoomData("The Dormitory", "Room " + i, "1st Floor", "Bedspace", 4, "Contact Admin", "Standard");
         for(int i=1; i<=3; i++) insertRoomData("The Dormitory", "Room " + i, "2nd Floor", "Bedspace", 4, "Contact Admin", "Standard");
         for(int i=1; i<=3; i++) insertRoomData("The Dormitory", "Room " + i, "3rd Floor", "Bedspace", 4, "Contact Admin", "Standard");
         insertRoomData("The Dormitory", "Room 1 (Solo)", "4th Floor", "Transient", 1, "Contact Admin", "Standard");
         insertRoomData("The Dormitory", "Room 2 (Solo)", "4th Floor", "Transient", 1, "Contact Admin", "Standard");
 
-        // --- 3. MILFLORES ---
         insertRoomData("Milflores Boarding House", "Room 1", "1st Floor", "Bedspace", 2, "Contact Admin", "Standard");
         insertRoomData("Milflores Boarding House", "Room 2", "1st Floor", "Bedspace", 2, "Contact Admin", "Standard");
         for(int i=1; i<=5; i++) {
             insertRoomData("Milflores Boarding House", "Room " + i, "2nd Floor", "Bedspace", 2, "Contact Admin", "Standard");
         }
 
-        // --- 4. LOFT 22 ---
         insertRoomData("Loft 22", "Room 1", "3rd Floor", "Transient", 1, "Contact Admin", "Airconditioned");
         insertRoomData("Loft 22", "Room 2", "3rd Floor", "Transient", 1, "Contact Admin", "Airconditioned");
         insertRoomData("Loft 22", "Room 1", "4th Floor", "Transient", 1, "Contact Admin", "Airconditioned");
@@ -197,20 +191,35 @@ public class ManageRoomsActivity extends AppCompatActivity {
     }
 
     private void showRoomOptionsDialog(String roomId, Map<String, String> data) {
-        String[] options = {"Mark as Available/Occupied", "Delete Room"};
+        String[] options = {"Add 1 Tenant (May Nag-book)", "Remove 1 Tenant (May Umalis)", "Delete Room"};
+
+        int currentOccupied = Integer.parseInt(data.get("occupied"));
+        int maxCapacity = Integer.parseInt(data.get("capacity"));
+
         new AlertDialog.Builder(this)
                 .setTitle(data.get("property") + " - " + data.get("room_name"))
                 .setItems(options, (dialog, which) -> {
                     if (which == 0) {
-                        int newStatus = "0".equals(data.get("occupied")) ? 1 : 0;
-                        roomsDatabaseReference.child(roomId).child("occupied").setValue(newStatus);
+                        if (currentOccupied < maxCapacity) {
+                            roomsDatabaseReference.child(roomId).child("occupied").setValue(currentOccupied + 1);
+                            Toast.makeText(this, "Tenant successfully checked in!", Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(this, "Room is already full!", Toast.LENGTH_LONG).show();
+                        }
                     } else if (which == 1) {
+                        if (currentOccupied > 0) {
+                            roomsDatabaseReference.child(roomId).child("occupied").setValue(currentOccupied - 1);
+                            Toast.makeText(this, "Tenant successfully checked out!", Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(this, "Room is already empty!", Toast.LENGTH_LONG).show();
+                        }
+                    } else if (which == 2) {
                         roomsDatabaseReference.child(roomId).removeValue();
+                        Toast.makeText(this, "Room successfully removed.", Toast.LENGTH_SHORT).show();
                     }
                 }).show();
     }
 
-    // ✅ PREMIUM LIST ADAPTER GENERATING DASHBOARD CARDS
     private class RoomAdapter extends BaseAdapter {
         @Override public int getCount() { return roomList.size(); }
         @Override public Object getItem(int position) { return roomList.get(position); }
@@ -231,23 +240,31 @@ public class ManageRoomsActivity extends AppCompatActivity {
             TextView tvStatus = convertView.findViewById(R.id.tvStatus);
             View statusDot = convertView.findViewById(R.id.statusDot);
 
-            // Display combinations matching your exact guidelines
+            int capacity = Integer.parseInt(room.get("capacity"));
+            int occupied = Integer.parseInt(room.get("occupied"));
+            int slotsLeft = capacity - occupied;
+
             tvName.setText(room.get("room_name") + " (" + room.get("floor") + ")");
             tvProperty.setText(room.get("property"));
             tvType.setText(room.get("type") + " • " + room.get("amenities"));
-            tvCapacity.setText("Max Capacity: " + room.get("capacity") + " tenants | " + room.get("price"));
+
+            tvCapacity.setText("Occupied: " + occupied + " / " + capacity + " | " + room.get("price"));
 
             android.graphics.drawable.GradientDrawable dotDrawable = new android.graphics.drawable.GradientDrawable();
             dotDrawable.setShape(android.graphics.drawable.GradientDrawable.OVAL);
 
-            if ("0".equals(room.get("occupied"))) {
-                tvStatus.setText("FREE");
+            if (slotsLeft == 0) {
+                tvStatus.setText("FULL");
+                tvStatus.setTextColor(android.graphics.Color.parseColor("#E53E3E"));
+                dotDrawable.setColor(android.graphics.Color.parseColor("#E53E3E"));
+            } else if (slotsLeft == capacity) {
+                tvStatus.setText("EMPTY (" + slotsLeft + " Slots)");
                 tvStatus.setTextColor(android.graphics.Color.parseColor("#38A169"));
                 dotDrawable.setColor(android.graphics.Color.parseColor("#38A169"));
             } else {
-                tvStatus.setText("BOOKED");
-                tvStatus.setTextColor(android.graphics.Color.parseColor("#E53E3E"));
-                dotDrawable.setColor(android.graphics.Color.parseColor("#E53E3E"));
+                tvStatus.setText("AVAILABLE (" + slotsLeft + " Left)");
+                tvStatus.setTextColor(android.graphics.Color.parseColor("#DD6B20"));
+                dotDrawable.setColor(android.graphics.Color.parseColor("#DD6B20"));
             }
             statusDot.setBackground(dotDrawable);
 

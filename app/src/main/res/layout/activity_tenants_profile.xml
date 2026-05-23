@@ -3,26 +3,24 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FB"
-    android:padding="20dp">
+    android:background="#FFF9E3" android:padding="20dp"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Title -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="My Profile"
             android:textSize="26sp"
             android:textStyle="bold"
-            android:textColor="#16396B"
+            android:textColor="#332200"
             android:gravity="center"
             android:paddingVertical="16dp"/>
 
-        <!-- Profile Photo Section -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -49,14 +47,13 @@
                 android:layout_marginTop="8dp"/>
         </LinearLayout>
 
-        <!-- Personal Information Section -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Personal Information"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="#333"
+            android:textColor="#332200"
             android:layout_marginBottom="8dp"/>
 
         <TextView
@@ -64,7 +61,7 @@
             android:layout_height="wrap_content"
             android:text="Full Name"
             android:textSize="14sp"
-            android:textColor="#555"/>
+            android:textColor="#7A6F50"/>
         <EditText
             android:id="@+id/etFullname"
             android:layout_width="match_parent"
@@ -81,7 +78,7 @@
             android:layout_height="wrap_content"
             android:text="Username"
             android:textSize="14sp"
-            android:textColor="#555"/>
+            android:textColor="#7A6F50"/>
         <EditText
             android:id="@+id/etUsername"
             android:layout_width="match_parent"
@@ -100,13 +97,15 @@
             android:layout_height="wrap_content"
             android:text="Age"
             android:textSize="14sp"
-            android:textColor="#555"/>
+            android:textColor="#7A6F50"/>
         <EditText
             android:id="@+id/etAge"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:hint="e.g. 22"
-            android:inputType="number"
+            android:hint="Click to select Birthdate"
+            android:inputType="none"
+            android:focusable="false"
+            android:clickable="true"
             android:background="@android:drawable/edit_text"
             android:padding="12dp"
             android:layout_marginBottom="12dp"
@@ -117,7 +116,7 @@
             android:layout_height="wrap_content"
             android:text="Gender"
             android:textSize="14sp"
-            android:textColor="#555"/>
+            android:textColor="#7A6F50"/>
         <EditText
             android:id="@+id/etGender"
             android:layout_width="match_parent"
@@ -134,7 +133,7 @@
             android:layout_height="wrap_content"
             android:text="Contact Number"
             android:textSize="14sp"
-            android:textColor="#555"/>
+            android:textColor="#7A6F50"/>
         <EditText
             android:id="@+id/etContact"
             android:layout_width="match_parent"
@@ -152,7 +151,7 @@
             android:layout_height="wrap_content"
             android:text="Email Address"
             android:textSize="14sp"
-            android:textColor="#555"/>
+            android:textColor="#7A6F50"/>
         <EditText
             android:id="@+id/etEmail"
             android:layout_width="match_parent"
@@ -167,17 +166,16 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#DDD"
+            android:background="#FFE18A"
             android:layout_marginVertical="12dp"/>
 
-        <!-- Change Password Section -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Change Password"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="#333"
+            android:textColor="#332200"
             android:layout_marginBottom="8dp"/>
 
         <TextView
@@ -185,7 +183,7 @@
             android:layout_height="wrap_content"
             android:text="Current Password"
             android:textSize="14sp"
-            android:textColor="#555"/>
+            android:textColor="#7A6F50"/>
         <EditText
             android:id="@+id/etCurrentPass"
             android:layout_width="match_parent"
@@ -202,7 +200,7 @@
             android:layout_height="wrap_content"
             android:text="New Password"
             android:textSize="14sp"
-            android:textColor="#555"/>
+            android:textColor="#7A6F50"/>
         <EditText
             android:id="@+id/etNewPass"
             android:layout_width="match_parent"
@@ -219,7 +217,7 @@
             android:layout_height="wrap_content"
             android:text="Confirm New Password"
             android:textSize="14sp"
-            android:textColor="#555"/>
+            android:textColor="#7A6F50"/>
         <EditText
             android:id="@+id/etConfirmPass"
             android:layout_width="match_parent"
@@ -231,7 +229,6 @@
             android:layout_marginBottom="20dp"
             android:layout_marginTop="4dp"/>
 
-        <!-- Action Buttons -->
         <Button
             android:id="@+id/btnSave"
             android:layout_width="match_parent"

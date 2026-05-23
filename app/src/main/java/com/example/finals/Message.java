@@ -29,34 +29,29 @@ public class Message extends AppCompatActivity {
     private RecyclerView rvChatMessages;
 
     private DatabaseReference messageDatabaseReference;
-    private String username; // Passed from MainActivity2 (Sender's email)
+    private String username;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_message); // Ensure this matches your layout file name
+        setContentView(R.layout.activity_message);
 
-        // 1. Get the username/email passed from MainActivity2
         username = getIntent().getStringExtra("username");
         if (username == null || username.isEmpty()) {
             username = "Anonymous User";
         }
 
-        // 2. Initialize XML Views
         etMessageInput = findViewById(R.id.etMessageInput);
         btnSendMessage = findViewById(R.id.btnSendMessage);
         rvChatMessages = findViewById(R.id.rvChatMessages);
 
-        // Setup LayoutManager for chat lists (stacks messages from bottom up)
         LinearLayoutManager layoutManager = new LinearLayoutManager(this);
         layoutManager.setStackFromEnd(true);
         rvChatMessages.setLayoutManager(layoutManager);
 
-        // 3. ✅ TABLE NAME FIXED: Points to "ChatRooms" table node instead of "messages"
         messageDatabaseReference = FirebaseDatabase.getInstance().getReference("ChatRooms");
         Toast.makeText(this, "Connected to ChatRooms Table", Toast.LENGTH_SHORT).show();
 
-        // 4. Send Message Button Click
         btnSendMessage.setOnClickListener(v -> {
             String messageText = etMessageInput.getText().toString().trim();
             if (!messageText.isEmpty()) {
@@ -64,13 +59,10 @@ public class Message extends AppCompatActivity {
             }
         });
 
-        // 5. Start listening for incoming database messages
         listenForMessages();
     }
 
-    // Function to push data into the new table name node structure
     private void sendMessageToFirebase(String text) {
-        // Create a distinct auto-generated timestamp/ID key under ChatRooms node
         String messageId = messageDatabaseReference.push().getKey();
 
         if (messageId != null) {
@@ -81,7 +73,7 @@ public class Message extends AppCompatActivity {
 
             messageDatabaseReference.child(messageId).setValue(messageMap)
                     .addOnSuccessListener(aVoid -> {
-                        etMessageInput.setText(""); // Clear text input bar on successful send
+                        etMessageInput.setText("");
                     })
                     .addOnFailureListener(e -> {
                         Toast.makeText(Message.this, "Failed to send: " + e.getMessage(), Toast.LENGTH_SHORT).show();
@@ -89,15 +81,13 @@ public class Message extends AppCompatActivity {
         }
     }
 
-    // Listens for real-time changes inside the database root "ChatRooms"
+
     private void listenForMessages() {
         messageDatabaseReference.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                // This updates automatically whenever a user sends a new chat message
                 if (snapshot.exists()) {
-                    // Chat loading implementation / parsing mapping goes here
-                    // e.g., refreshing your ChatAdapter dataset list
+
                 }
             }
 

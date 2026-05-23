@@ -66,11 +66,34 @@
         android:background="@android:drawable/btn_dropdown"
         android:entries="@array/status_options" />
 
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tenant Allocation Type:" android:textStyle="bold" />
-    <Spinner android:id="@+id/spnTenantType" android:layout_width="match_parent" android:layout_height="wrap_content" android:entries="@array/tenant_type_options" android:minHeight="48dp" android:layout_marginBottom="12dp"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tenant Allocation Type:"
+        android:textStyle="bold" />
 
-    <EditText android:id="@+id/etNextPayment" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Next Payment Date (e.g., June 15)" android:layout_marginBottom="12dp" />
+    <Spinner
+        android:id="@+id/spnTenantType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:entries="@array/tenant_type_options"
+        android:minHeight="48dp"
+        android:layout_marginBottom="12dp"/>
 
-    <EditText android:id="@+id/etDaysLeft" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Number of Booking Days Left (e.g., 5)" android:inputType="number" android:layout_marginBottom="12dp" android:visibility="gone" />
+    <EditText
+        android:id="@+id/etNextPayment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Next Payment Date (e.g., June 15)"
+        android:layout_marginBottom="12dp" />
+
+    <EditText
+        android:id="@+id/etDaysLeft"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Number of Booking Days Left (e.g., 5)"
+        android:inputType="number"
+        android:layout_marginBottom="12dp"
+        android:visibility="gone" />
 
 </LinearLayout>

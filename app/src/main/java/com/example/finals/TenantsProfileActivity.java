@@ -1,5 +1,6 @@
 package com.example.finals;
 
+import android.app.DatePickerDialog;
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.net.Uri;
@@ -14,6 +15,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.*;
 import com.google.firebase.storage.*;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -25,12 +27,11 @@ public class TenantsProfileActivity extends AppCompatActivity {
     ImageView ivProfilePhoto;
     Button btnSave, btnCancel, btnChangePhoto;
 
-    // Firebase
     DatabaseReference userRef;
     StorageReference storageRef;
     FirebaseUser firebaseUser;
     String userUID;
-    String username; // ✅ Declared globally to fix syntax errors
+    String username;
     Uri selectedImageUri;
     ProgressDialog progressDialog;
 
@@ -41,10 +42,8 @@ public class TenantsProfileActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tenants_profile);
 
-        // Fetch intent data passed from MainActivity2
         username = getIntent().getStringExtra("username");
 
-        // Initialize Views
         etFullname = findViewById(R.id.etFullname);
         etUsername = findViewById(R.id.etUsername);
         etAge = findViewById(R.id.etAge);
@@ -61,7 +60,6 @@ public class TenantsProfileActivity extends AppCompatActivity {
         btnSave = findViewById(R.id.btnSave);
         btnCancel = findViewById(R.id.btnCancel);
 
-        // Get Current Logged-in Firebase User
         firebaseUser = FirebaseAuth.getInstance().getCurrentUser();
         if (firebaseUser == null) {
             Toast.makeText(this, "Error: Not logged in", Toast.LENGTH_SHORT).show();
@@ -70,23 +68,18 @@ public class TenantsProfileActivity extends AppCompatActivity {
         }
 
         userUID = firebaseUser.getUid();
-
-        // ✅ TABLE NAME FIXED: Points to "Tenants" table node instead of "Users"
         userRef = FirebaseDatabase.getInstance().getReference("Tenants").child(userUID);
         storageRef = FirebaseStorage.getInstance().getReference("profile_photos");
-
-        Toast.makeText(this, "Connected to Tenants Table", Toast.LENGTH_SHORT).show();
 
         progressDialog = new ProgressDialog(this);
         progressDialog.setMessage("Saving...");
 
-        // Load data from Firebase
         loadUserProfile();
 
-        // Change Photo Action
+        etAge.setOnClickListener(v -> showDatePickerDialog());
+
         btnChangePhoto.setOnClickListener(v -> openImagePicker());
 
-        // Save Profiles Action
         btnSave.setOnClickListener(v -> {
             if (validateAllInputs()) {
                 updateUserProfile();
@@ -94,6 +87,29 @@ public class TenantsProfileActivity extends AppCompatActivity {
         });
 
         btnCancel.setOnClickListener(v -> finish());
+    }
+
+    private void showDatePickerDialog() {
+        final Calendar calendar = Calendar.getInstance();
+        int year = calendar.get(Calendar.YEAR) - 18;
+        int month = calendar.get(Calendar.MONTH);
+        int day = calendar.get(Calendar.DAY_OF_MONTH);
+
+        DatePickerDialog datePickerDialog = new DatePickerDialog(this,
+                (view, selectedYear, selectedMonth, selectedDay) -> {
+
+                    Calendar today = Calendar.getInstance();
+                    int age = today.get(Calendar.YEAR) - selectedYear;
+
+                    if (today.get(Calendar.DAY_OF_YEAR) < calendar.get(Calendar.DAY_OF_YEAR)) {
+                        age--;
+                    }
+
+                    etAge.setText(String.valueOf(age));
+                    etAge.setError(null);
+                }, year, month, day);
+
+        datePickerDialog.show();
     }
 
     private void openImagePicker() {
@@ -141,7 +157,6 @@ public class TenantsProfileActivity extends AppCompatActivity {
                         ivProfilePhoto.setImageResource(R.drawable.ic_profile);
                     }
                 } else {
-                    // Creating an empty structural baseline if profile node is empty
                     etUsername.setText(firebaseUser.getEmail());
                     etEmail.setText(firebaseUser.getEmail());
                     etUsername.setEnabled(false);
@@ -168,22 +183,18 @@ public class TenantsProfileActivity extends AppCompatActivity {
             return false;
         }
         if (ageStr.isEmpty()) {
-            etAge.setError("Age required");
+            etAge.setError("Please select your birthdate using the calendar");
             etAge.requestFocus();
+            Toast.makeText(this, "Click the Age field to open Calendar", Toast.LENGTH_SHORT).show();
             return false;
         }
-        try {
-            int age = Integer.parseInt(ageStr);
-            if (age < 12 || age > 100) {
-                etAge.setError("Enter valid age (12-100)");
-                etAge.requestFocus();
-                return false;
-            }
-        } catch (NumberFormatException e) {
-            etAge.setError("Age must be a number");
-            etAge.requestFocus();
+
+        int age = Integer.parseInt(ageStr);
+        if (age < 12 || age > 100) {
+            etAge.setError("Age must be between 12 and 100 years old");
             return false;
         }
+
         if (gender.isEmpty()) {
             etGender.setError("Gender required");
             etGender.requestFocus();
@@ -275,7 +286,6 @@ public class TenantsProfileActivity extends AppCompatActivity {
             updates.put("profilePhotoUrl", newPhotoUrl);
         }
 
-        // Saves under the newly defined path root "Tenants"
         userRef.updateChildren(updates)
                 .addOnSuccessListener(aVoid -> {
                     progressDialog.dismiss();

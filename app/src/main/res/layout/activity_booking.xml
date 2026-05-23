@@ -1,97 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp"
-    android:background="#F5F7FA"
-    android:scrollbars="vertical"
-    android:fitsSystemWindows="true">
+    android:fillViewport="true"
+    android:background="#F5F7FA">
 
-    <TextView
-        android:id="@+id/tvRoomName"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Room Name"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:padding="16dp"
-        android:background="#FFFFFF"
-        android:elevation="4dp"
-        android:layout_marginBottom="20dp"/>
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:fitsSystemWindows="true">
 
-    <TextView
-        android:id="@+id/tvPrice"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="₱ 0.00"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:textColor="@android:color/holo_green_dark"
-        android:padding="10dp"
-        android:layout_marginBottom="16dp"/>
+        <TextView
+            android:id="@+id/tvRoomName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Room Name"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:padding="16dp"
+            android:background="#FFFFFF"
+            android:elevation="4dp"
+            android:layout_marginBottom="20dp"/>
 
-    <TextView
-        android:id="@+id/tvDetails"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Room details, capacity, features, etc."
-        android:textSize="14sp"
-        android:lineSpacingExtra="4dp"
-        android:background="#FFFFFF"
-        android:padding="12dp"
-        android:layout_marginBottom="20dp"/>
+        <TextView
+            android:id="@+id/tvPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="₱ 0.00"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/holo_green_dark"
+            android:padding="10dp"
+            android:layout_marginBottom="16dp"/>
 
-    <!-- ✅ BAGONG DAGDAG: Oras ng Check-In -->
-    <TextView
-        android:id="@+id/tvCheckInTime"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Check-In Time: --:--"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:textColor="#2E7D32"
-        android:background="#E8F5E9"
-        android:padding="10dp"
-        android:layout_marginBottom="8dp"/>
+        <TextView
+            android:id="@+id/tvDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Room details, capacity, features, etc."
+            android:textSize="14sp"
+            android:lineSpacingExtra="4dp"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:layout_marginBottom="20dp"/>
 
-    <!-- ✅ BAGONG DAGDAG: Oras ng Check-Out -->
-    <TextView
-        android:id="@+id/tvCheckOutTime"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Check-Out Time: --:--"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:textColor="#C62828"
-        android:background="#FFEBEE"
-        android:padding="10dp"
-        android:layout_marginBottom="16dp"/>
+        <TextView
+            android:id="@+id/tvCheckInTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Check-In Time: --:--"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#2E7D32"
+            android:background="#E8F5E9"
+            android:padding="10dp"
+            android:layout_marginBottom="8dp"/>
 
-    <!-- ✅ BAGONG DAGDAG: Terms and Conditions -->
-    <TextView
-        android:id="@+id/tvTerms"
-        android:layout_width="300dp"
-        android:layout_height="300dp"
-        android:text="📋 Terms &amp; Conditions here..."
-        android:textSize="15sp"
-        android:lineSpacingExtra="3dp"
-        android:background="#FFF3E0"
-        android:textColor="#BF360C"
-        android:padding="12dp"
-        android:layout_marginBottom="30dp"
-        android:layout_gravity="center"/>
+        <TextView
+            android:id="@+id/tvCheckOutTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Check-Out Time: --:--"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#C62828"
+            android:background="#FFEBEE"
+            android:padding="10dp"
+            android:layout_marginBottom="16dp"/>
 
-    <Button
-        android:id="@+id/btnProceedPayment"
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:text="Proceed to Payment"
-        android:backgroundTint="#FFE18A"
-        android:textColor="#000"
-        android:textSize="16sp"
-        android:layout_gravity="bottom"/>
+        <TextView
+            android:id="@+id/tvTerms"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="150dp"
+            android:text="Terms &amp; Conditions here..."
+            android:textSize="15sp"
+            android:lineSpacingExtra="3dp"
+            android:background="#FFF3E0"
+            android:textColor="#BF360C"
+            android:padding="12dp"
+            android:layout_marginBottom="20dp"/>
 
-</LinearLayout>
+        <LinearLayout
+            android:id="@+id/layoutEmergencyContact"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFF5F5"
+            android:padding="16dp"
+            android:layout_marginBottom="20dp"
+            android:visibility="gone"> <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Emergency Contact Info (Required for Bedspace)"
+            android:textStyle="bold"
+            android:textColor="#C53030"
+            android:textSize="14sp"/>
+
+            <EditText
+                android:id="@+id/etEmergencyName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="Parent / Guardian Full Name"
+                android:inputType="textPersonName"
+                android:background="@android:drawable/editbox_background_normal"
+                android:padding="10dp"/>
+
+            <EditText
+                android:id="@+id/etEmergencyContact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="Emergency Contact Mobile Number"
+                android:inputType="phone"
+                android:background="@android:drawable/editbox_background_normal"
+                android:padding="10dp"/>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnProceedPayment"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Proceed to Payment"
+            android:backgroundTint="#FFE18A"
+            android:textColor="#000"
+            android:textSize="16sp"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+</ScrollView>

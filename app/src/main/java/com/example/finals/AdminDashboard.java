@@ -8,72 +8,50 @@ import androidx.cardview.widget.CardView;
 
 public class AdminDashboard extends AppCompatActivity {
 
-    // ✅ EKSAKTONG PANGALAN NG MGA ID MO
-    CardView cardViewPayments, cardReports, cardAnnouncements, cardManageRooms, cardManageUsers, cardMaintenance;
+    CardView cardViewPayments, cardReports, cardAnnouncements, cardManageRooms,
+            cardManageUsers, cardMaintenance, cardVisitors;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_admin_dashboard);
 
-        // ✅ SIGURADUHIN NA MAKAKAPASOK KAHIT MAY ANONG ERROR
-        try {
-            setContentView(R.layout.activity_admin_dashboard);
-            Toast.makeText(this, "✅ NAKAPASOK SA ADMIN PANEL!", Toast.LENGTH_SHORT).show();
-        } catch (Exception e) {
-            Toast.makeText(this, "❌ ERROR SA LAYOUT: " + e.getMessage(), Toast.LENGTH_LONG).show();
-            finish();
-            return;
-        }
+        Toast.makeText(this, "WELCOME ADMIN!", Toast.LENGTH_SHORT).show();
 
-        // ✅ KUNIN ANG MGA BUTTON / CARD
         initViews();
-
-        // ✅ LAGYAN NG GAGAWIN KAPAG PININDOT
         setupClicks();
     }
 
-    // ✅ HANAPIN ANG MGA ELEMENTO
     private void initViews() {
-        cardViewPayments = findViewById(R.id.cardViewPayments);
-        cardReports = findViewById(R.id.cardReports);
+        cardViewPayments  = findViewById(R.id.cardViewPayments);
+        cardReports       = findViewById(R.id.cardReports);
         cardAnnouncements = findViewById(R.id.cardAnnouncements);
-        cardManageRooms = findViewById(R.id.cardManageRooms);
-        cardManageUsers = findViewById(R.id.cardManageUsers);
-        cardMaintenance = findViewById(R.id.cardMaintenance);
+        cardManageRooms   = findViewById(R.id.cardManageRooms);
+        cardManageUsers   = findViewById(R.id.cardManageUsers);
+        cardMaintenance   = findViewById(R.id.cardMaintenance);
+        cardVisitors      = findViewById(R.id.cardVisitors);
     }
 
-    // ✅ GAGANA ANG PAG PINDOT
     private void setupClicks() {
-        cardViewPayments.setOnClickListener(v -> {
-            // ✅ Opens the announcement posting screen
-            Intent intent = new Intent(this, PaymentHistoryActivity .class);
-            startActivity(intent);
-        });
+        cardViewPayments.setOnClickListener(v ->
+                startActivity(new Intent(this, PaymentHistoryActivity.class).putExtra("username", "admin")));
 
         cardReports.setOnClickListener(v ->
-                Toast.makeText(this, "Reports Clicked", Toast.LENGTH_SHORT).show()
-        );
+                startActivity(new Intent(this, AdminReportActivity.class)));
 
-        cardAnnouncements.setOnClickListener(v -> {
-            // ✅ Opens the announcement posting screen
-            Intent intent = new Intent(this, PostAnnouncementActivity.class);
-            startActivity(intent);
-        });
+        cardAnnouncements.setOnClickListener(v ->
+                startActivity(new Intent(this, PostAnnouncementActivity.class)));
 
-        cardManageRooms.setOnClickListener(v -> {
-            // ✅ Opens the announcement posting screen
-            Intent intent = new Intent(this, ManageRoomsActivity.class);
-            startActivity(intent);
-        });
+        cardManageRooms.setOnClickListener(v ->
+                startActivity(new Intent(this, ManageRoomsActivity.class)));
 
-        cardManageUsers.setOnClickListener(v -> {
-            // ✅ Opens the announcement posting screen
-            Intent intent = new Intent(this, ManageUsersActivity.class);
-            startActivity(intent);
-        });
+        cardManageUsers.setOnClickListener(v ->
+                startActivity(new Intent(this, ManageUsersActivity.class)));
 
         cardMaintenance.setOnClickListener(v ->
-                Toast.makeText(this, "Maintenance Clicked", Toast.LENGTH_SHORT).show()
-        );
+                startActivity(new Intent(this, AdminMaintenanceLog.class)));
+
+        cardVisitors.setOnClickListener(v ->
+                startActivity(new Intent(this, AdminVisitorLogs.class)));
     }
 }

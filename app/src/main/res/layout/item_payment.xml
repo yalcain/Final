@@ -4,72 +4,81 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="10dp"
-    app:cardCornerRadius="15dp"
-    app:cardElevation="6dp"
-    app:cardUseCompatPadding="true">
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="2dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="3dp"
+    app:cardBackgroundColor="#FFFFFF">
 
     <LinearLayout
-        android:orientation="vertical"
-        android:padding="15dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF">
+        android:orientation="vertical"
+        android:padding="16dp">
 
         <TextView
-            android:id="@+id/txtTenantName"
-            android:text="Tenant Name"
+            android:id="@+id/tvUser"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="User: tenant@email.com"
             android:textStyle="bold"
-            android:textSize="20sp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="#212121"/>
+            android:textColor="#1A202C"
+            android:textSize="15sp"
+            android:layout_marginBottom="6dp"/>
 
         <TextView
-            android:id="@+id/txtAmount"
-            android:text="₱ 5,000.00"
-            android:textSize="18sp"
-            android:layout_width="wrap_content"
+            android:id="@+id/tvPropertyDetails"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#4CAF50"
-            android:layout_marginTop="4dp"/>
+            android:text="Property: Boarding House (Bedspace)"
+            android:textColor="#4A5568"
+            android:textSize="13sp"
+            android:layout_marginBottom="4dp"/>
 
         <TextView
-            android:id="@+id/txtStatus"
-            android:text="Pending"
-            android:textSize="18sp"
-            android:layout_width="wrap_content"
+            android:id="@+id/tvMethodAndDate"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#FF9800"
-            android:layout_marginTop="4dp"/>
+            android:text="Method: GCash · May 22, 2026"
+            android:textColor="#718096"
+            android:textSize="12sp"
+            android:layout_marginBottom="8dp"/>
 
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="15dp">
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#EDF2F7"
+            android:layout_marginBottom="8dp"/>
 
-            <Button
-                android:id="@+id/btnApprove"
-                android:text="Approve"
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tvAmount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#4CAF50"
-                android:textColor="#FFFFFF"
-                android:paddingHorizontal="20dp"/>
+                android:text="₱3,000"
+                android:textColor="#2B6CB0"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_alignParentLeft="true"
+                android:layout_centerInParent="true"/>
 
-            <Button
-                android:id="@+id/btnReject"
-                android:text="Reject"
+            <TextView
+                android:id="@+id/tvStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#F44336"
+                android:text="PAID"
+                android:textStyle="bold"
+                android:textSize="12sp"
                 android:textColor="#FFFFFF"
-                android:layout_marginStart="10dp"
-                android:paddingHorizontal="20dp"/>
-
-        </LinearLayout>
+                android:background="#48BB78"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="4dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerInParent="true"/>
+        </RelativeLayout>
 
     </LinearLayout>
-
 </androidx.cardview.widget.CardView>

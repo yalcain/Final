@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF"
-    android:padding="16dp"> <!-- add some space from edges -->
+    android:padding="16dp">
 
     <ImageView
         android:id="@+id/logo"
@@ -13,6 +13,6 @@
         android:src="@drawable/logo"
         android:layout_centerInParent="true"
         android:scaleType="centerInside"
-        android:adjustViewBounds="true"/> <!-- keeps correct aspect ratio -->
+        android:adjustViewBounds="true"/>
 
 </RelativeLayout>

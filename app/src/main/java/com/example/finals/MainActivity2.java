@@ -29,24 +29,20 @@ public class MainActivity2 extends AppCompatActivity
     CardView cardSD, cardLoft, cardPalar, cardMilflores;
     TextView txtWelcome;
 
-    // ✅ TINANGGAL NA ANG SQLite, FIREBASE NA LANG
-    // SQLiteDatabase db; <-- BINURA NA
-    String username; // Ito ay email na galing sa login
-    String fullName; // Ito ay pangalan galing sa Google
+    String username;
+    String fullName;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_drawer);
 
-        // ✅ KUNIN ANG DATA GALING LOGIN
-        username = getIntent().getStringExtra("username"); // Ito ang Email
+        username = getIntent().getStringExtra("username");
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user != null) {
-            fullName = user.getDisplayName(); // Ito ang Pangalan galing Google
+            fullName = user.getDisplayName();
         }
 
-        // ✅ INITIALIZE VIEWS
         drawerLayout = findViewById(R.id.drawerLayout);
         navigationView = findViewById(R.id.navigationView);
         bottomNavigationView = findViewById(R.id.bottomNav);
@@ -67,7 +63,6 @@ public class MainActivity2 extends AppCompatActivity
 
         navigationView.setNavigationItemSelectedListener(this);
 
-        // ✅ Bottom Navigation Click Listener
         bottomNavigationView.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
 
@@ -87,10 +82,8 @@ public class MainActivity2 extends AppCompatActivity
             return false;
         });
 
-        // ✅ TINANGGAL NA ANG SQLITE QUERY, GANITO NA LANG ANG PAGBATI
         showUser();
 
-        // ✅ DORM CARDS - NANDITO PA RIN AT GUMAGANA
         cardSD = findViewById(R.id.cardSD);
         cardLoft = findViewById(R.id.cardLoft);
         cardPalar = findViewById(R.id.cardPalar);
@@ -139,12 +132,11 @@ public class MainActivity2 extends AppCompatActivity
         startActivity(intent);
     }
 
-    // ✅ BINAGO KO ITO: Kukunin na lang natin ang pangalan mula sa Google
     private void showUser() {
         if (fullName != null && !fullName.isEmpty()) {
             txtWelcome.setText("Hi, " + fullName + "!");
         } else if (username != null && !username.isEmpty()) {
-            txtWelcome.setText("Hi, " + username + "!"); // Kung walang pangalan, email na lang
+            txtWelcome.setText("Hi, " + username + "!");
         } else {
             txtWelcome.setText("Hello!");
         }
@@ -155,20 +147,32 @@ public class MainActivity2 extends AppCompatActivity
         int id = item.getItemId();
 
         if (id == R.id.nav_home) {
-            startActivity(new Intent(this, MainActivity2.class));
+            drawerLayout.closeDrawers();
+            return true;
+
         } else if (id == R.id.nav_profile) {
             Intent intent = new Intent(this, TenantsProfileActivity.class);
             intent.putExtra("username", username);
             startActivity(intent);
-            return true;
+
         } else if (id == R.id.nav_notif) {
             startActivity(new Intent(this, NotificationActivity.class));
+
+        } else if (id == R.id.nav_vistreq) {
+
+            startActivity(new Intent(this, TenantVisitorRequestActivity.class));
+
+        } else if (id == R.id.nav_maintenance) {
+
+            startActivity(new Intent(this, MaintenanceRequest.class));
+
         } else if (id == R.id.nav_logout) {
-            FirebaseAuth.getInstance().signOut(); // ✅ Mag-logout din sa Firebase
+            FirebaseAuth.getInstance().signOut();
             Intent intent = new Intent(this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
+            return true;
         }
 
         drawerLayout.closeDrawers();

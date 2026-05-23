@@ -1,32 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F7FA"
-    android:padding="16dp"
     android:orientation="vertical">
 
-    <TextView
+    <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Payment History"
-        android:textSize="25sp"
-        android:textStyle="bold"
-        android:textColor="#2D3748"
-        android:gravity="center"
-        android:padding="16dp"
-        android:layout_marginBottom="16dp"
-        android:background="#FFFFFF"
-        android:elevation="4dp"/>
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="#FFFFFF"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Payment History Logistics"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#2D3748"
+            android:gravity="center"
+            android:padding="18dp"/>
+    </androidx.cardview.widget.CardView>
 
     <ListView
         android:id="@+id/listPayments"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#FFFFFF"
         android:padding="8dp"
-        android:divider="#E0E0E0"
-        android:dividerHeight="1dp"/>
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="10dp"/>
 
 </LinearLayout>

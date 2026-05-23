@@ -33,7 +33,6 @@ public class DormDetailsActivity extends AppCompatActivity {
     int availableSlots = 0;
     String finalPrice = "";
 
-    // ✅ DITO NAKA-SAVE ANG MGA KWARTO PARA SIGURADONG MERON
     int totalCapacity_Transient = 0;
     int totalCapacity_Bedspace = 0;
 
@@ -65,27 +64,22 @@ public class DormDetailsActivity extends AppCompatActivity {
         location = intent.getStringExtra("location");
         int imageRes = intent.getIntExtra("image", R.drawable.bedspace);
 
-        // ✅ AYUSIN ANG PANGALAN PARA TUMPAK
         if (property.equalsIgnoreCase("The Dormitory")) {
-            property = "The Dormitory"; // Siguradong tama ang spelling
+            property = "The Dormitory";
         }
 
         txtRoomName.setText(property);
         txtLocation.setText(location);
         imgRoom.setImageResource(imageRes);
 
-        // ✅ ITAKDA ANG KAKAYAHAN NG BAWAT DORM (PARA MERON AGAD)
         setDefaultCapacities();
 
-        // Default view
         rbTransient.setChecked(true);
         updateUIAndData("Transient");
 
-        // Date Pickers
         etCheckIn.setOnClickListener(v -> showDatePicker(etCheckIn, true));
         etCheckOut.setOnClickListener(v -> showDatePicker(etCheckOut, false));
 
-        // Switch Type
         radioStayType.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbTransient) {
                 updateUIAndData("Transient");
@@ -102,7 +96,6 @@ public class DormDetailsActivity extends AppCompatActivity {
             }
         });
 
-        // BOOK BUTTON
         btnBookNow.setOnClickListener(v -> {
             String type = rbTransient.isChecked() ? "Transient" : "Bedspace";
 
@@ -132,7 +125,6 @@ public class DormDetailsActivity extends AppCompatActivity {
     }
 
 
-    // ✅ DITO NAMAN ANG BAGONG SISTEMA: BABASAHIN ANG DEFAULT NA HALAGA KUNG WALANG MAKITANG DATA SA FIREBASE
     private void updateUIAndData(String type) {
         db.collection("rooms")
                 .whereEqualTo("property", property)
@@ -151,18 +143,16 @@ public class DormDetailsActivity extends AppCompatActivity {
                             if (occ != null) totalOcc += occ;
                         }
                     } else {
-                        // ✅ KUNG WALANG LAMAN ANG FIREBASE, GAMITIN ANG DEFAULT NA NAKASET NATIN
                         if (type.equals("Transient")) {
                             totalCap = totalCapacity_Transient;
                         } else {
                             totalCap = totalCapacity_Bedspace;
                         }
-                        totalOcc = 0; // Walang nakatira
+                        totalOcc = 0;
                     }
 
                     availableSlots = totalCap - totalOcc;
 
-                    // DISPLAY STATUS
                     if (availableSlots > 0) {
                         txtAvailability.setText("AVAILABLE (" + availableSlots + " slots left)");
                         txtAvailability.setTextColor(0xFF2E7D32);
@@ -173,11 +163,9 @@ public class DormDetailsActivity extends AppCompatActivity {
                         btnBookNow.setEnabled(false);
                     }
 
-                    // ILAGAY ANG DETALYE
                     setRoomInfo(type);
                 })
                 .addOnFailureListener(e -> {
-                    // KUNG MAY ERROR SA INTERNET O FIREBASE, GAMITIN ANG LOCAL DATA
                     int totalCap = (type.equals("Transient")) ? totalCapacity_Transient : totalCapacity_Bedspace;
                     availableSlots = totalCap;
                     txtAvailability.setText("AVAILABLE (" + availableSlots + " slots left)");
@@ -188,28 +176,27 @@ public class DormDetailsActivity extends AppCompatActivity {
     }
 
 
-    // ✅ ITO ANG DEPENISYON NG KAKAYAHAN NG BAWAT DORM
     private void setDefaultCapacities() {
         switch (property) {
             case "SD Dorm 2":
-                totalCapacity_Transient = 4;  // 4 na kwarto
-                totalCapacity_Bedspace = 16;  // 4 na kwarto x 4 tao
+                totalCapacity_Transient = 4;
+                totalCapacity_Bedspace = 16;
                 break;
             case "Palar Dormitory":
                 totalCapacity_Transient = 2;
                 totalCapacity_Bedspace = 28;
                 break;
             case "Milflores Boarding House":
-                totalCapacity_Transient = 0; // Walang transient
+                totalCapacity_Transient = 0;
                 totalCapacity_Bedspace = 14;
                 break;
             case "Loft 22":
                 totalCapacity_Transient = 3;
-                totalCapacity_Bedspace = 0; // Walang bedspace
+                totalCapacity_Bedspace = 0;
                 break;
-            case "The Dormitory": // ✅ ITO YUNG NASA PICTURE MO
-                totalCapacity_Transient = 2; // 2 kama
-                totalCapacity_Bedspace = 4; // 4 na tao
+            case "The Dormitory":
+                totalCapacity_Transient = 2;
+                totalCapacity_Bedspace = 4;
                 break;
             default:
                 totalCapacity_Transient = 2;
@@ -219,7 +206,6 @@ public class DormDetailsActivity extends AppCompatActivity {
     }
 
 
-    // ✅ DETALYE AT PRESYO
     private void setRoomInfo(String type) {
         switch (property) {
             case "SD Dorm 2":
@@ -278,7 +264,6 @@ public class DormDetailsActivity extends AppCompatActivity {
                 }
                 break;
 
-            // ✅ TAMA NA TAMA ITO PARA SA "THE DORMITORY"
             case "The Dormitory":
                 if ("Transient".equals(type)) {
                     txtType.setText("Transient Stay");
@@ -296,7 +281,6 @@ public class DormDetailsActivity extends AppCompatActivity {
     }
 
 
-    // ✅ DATE PICKER
     private void showDatePicker(EditText editText, boolean isCheckIn) {
         DatePickerDialog datePickerDialog = new DatePickerDialog(
                 this,

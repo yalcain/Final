@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FFF9E3"> <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Visitor Request"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#332200"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Fill out the details below to generate a visitor pass."
+        android:textSize="14sp"
+        android:textColor="#7A6F50"
+        android:gravity="center"
+        android:layout_marginBottom="32dp"/>
+
+    <EditText
+        android:id="@+id/etVisitorName"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Visitor Full Name"
+        android:inputType="textPersonName"
+        android:paddingHorizontal="16dp"
+        android:background="@android:drawable/editbox_background_normal"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/etVisitorUnit"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Room / Unit Number"
+        android:inputType="text"
+        android:paddingHorizontal="16dp"
+        android:background="@android:drawable/editbox_background_normal"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/etVisitorPurpose"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Purpose of Visit"
+        android:inputType="textLongMessage"
+        android:paddingHorizontal="16dp"
+        android:background="@android:drawable/editbox_background_normal"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:layout_marginBottom="28dp"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSubmitRequest"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="Submit &amp; Generate QR"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#332200"
+        app:backgroundTint="#FFE18A"
+        app:rippleColor="#FFEDA8"
+        app:cornerRadius="8dp"
+        android:layout_marginBottom="32dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/ivQrCode"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:elevation="4dp"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Let your visitor scan this at the counter."
+            android:textSize="13sp"
+            android:textStyle="italic"
+            android:textColor="#7A6F50"
+            android:visibility="invisible"
+            android:id="@+id/tvQrInstruction"/>
+    </LinearLayout>
+
+</LinearLayout>
+</ScrollView>

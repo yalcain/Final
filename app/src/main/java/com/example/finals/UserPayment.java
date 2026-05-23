@@ -14,11 +14,14 @@ import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.firestore.FirebaseFirestore;
+// ✅ CHANGED: Swapped out Firestore imports for Realtime Database
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -38,7 +41,8 @@ public class UserPayment extends AppCompatActivity {
 
     // Firebase
     FirebaseAuth mAuth;
-    FirebaseFirestore db;
+
+    DatabaseReference paymentsRef;
     String currentUsername = "";
 
     String property, location, roomType, priceFromBooking;
@@ -50,30 +54,27 @@ public class UserPayment extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user_payment);
 
-        // --- Firebase init ---
         mAuth = FirebaseAuth.getInstance();
-        db    = FirebaseFirestore.getInstance();
+
+        paymentsRef = FirebaseDatabase.getInstance().getReference("payments");
 
         FirebaseUser currentUser = mAuth.getCurrentUser();
         if (currentUser != null) {
             currentUsername = currentUser.getEmail() != null ? currentUser.getEmail() : currentUser.getUid();
         }
 
-        // --- Views ---
         spnMethod   = findViewById(R.id.spnMethod);
         etAmount    = findViewById(R.id.etAmount);
         etRefNumber = findViewById(R.id.etRefNumber);
         ivProof     = findViewById(R.id.ivProof);
         btnSubmit   = findViewById(R.id.btnSubmit);
 
-        // --- Intent extras ---
         Intent i = getIntent();
         property         = i.getStringExtra("property");
         location         = i.getStringExtra("location");
         roomType         = i.getStringExtra("room_type");
         priceFromBooking = i.getStringExtra("price");
 
-        // --- Spinner / Dropdown setup ---
         String[] methods = { "Cash", "GCash" };
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
@@ -99,7 +100,6 @@ public class UserPayment extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parent) { }
         });
 
-        // --- Buttons ---
         findViewById(R.id.btnUpload).setOnClickListener(v -> openGallery());
         btnSubmit.setOnClickListener(v -> submitPayment());
 
@@ -158,15 +158,19 @@ public class UserPayment extends AppCompatActivity {
         paymentData.put("location",       location != null ? location : "");
         paymentData.put("room_type",      roomType != null ? roomType : "");
 
-        db.collection("payments")
-                .add(paymentData)
-                .addOnSuccessListener(documentReference -> {
-                    Toast.makeText(this, "Payment Successful ✅ Opening Receipt...", Toast.LENGTH_LONG).show();
+        // ✅ FIX: Using Realtime Database .push().setValue() structure
+        paymentsRef.push().setValue(paymentData)
+                .addOnSuccessListener(aVoid -> {
+                    Toast.makeText(UserPayment.this, "Payment Successful Opening Receipt...", Toast.LENGTH_LONG).show();
 
                     int amountInt = 0;
                     try {
-                        amountInt = Integer.parseInt(amount.replaceAll("[^0-9]", ""));
-                    } catch (NumberFormatException e) {
+                        String cleanAmount = amount.replaceAll("[^0-9.]", "");
+                        if (cleanAmount.contains(".")) {
+                            cleanAmount = cleanAmount.substring(0, cleanAmount.indexOf("."));
+                        }
+                        amountInt = Integer.parseInt(cleanAmount);
+                    } catch (Exception e) {
                         amountInt = 0;
                     }
 
@@ -185,7 +189,7 @@ public class UserPayment extends AppCompatActivity {
                 .addOnFailureListener(e -> {
                     btnSubmit.setEnabled(true);
                     btnSubmit.setText("Submit Payment");
-                    Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(UserPayment.this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
     }
 }

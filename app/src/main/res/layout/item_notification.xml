@@ -14,7 +14,6 @@
         android:orientation="horizontal"
         android:gravity="center_vertical">
 
-        <!-- DOT INDICATOR (Unread marker) -->
         <View
             android:id="@+id/dotIndicator"
             android:layout_width="10dp"
@@ -25,7 +24,6 @@
             android:layout_marginRight="8dp"
             android:visibility="gone"/>
 
-        <!-- TITLE -->
         <TextView
             android:id="@+id/tvNotifTitle"
             android:layout_width="0dp"
@@ -35,7 +33,6 @@
             android:textSize="15sp"
             android:textStyle="bold"/>
 
-        <!-- DATE -->
         <TextView
             android:id="@+id/tvNotifDate"
             android:layout_width="wrap_content"
@@ -46,7 +43,6 @@
 
     </LinearLayout>
 
-    <!-- MESSAGE -->
     <TextView
         android:id="@+id/tvNotifMessage"
         android:layout_width="match_parent"
